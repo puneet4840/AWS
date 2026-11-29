@@ -130,3 +130,7 @@ EKS (Kubernetes) tab use kiya jata hai jab aapka system scale mein bahut bada ho
 - **Hardware aur Networking Par Deep Control**: Agar aap Machine Learning models train kar rahe hain aur aapko is baat par poora control chahiye ki kaunsa container kis specific GPU machine par chalega ya kaunsi service kis se baat karegi, toh EKS mein yeh sab rules aasaani se ban sakte hain.
 - **Existing Kubernetes Team**: Agar aapki company ne aise engineers hire kiye hain jo pehle se Kubernetes par kaam kar chuke hain, toh unhe naya AWS-specific tool (ECS) sikhane ke bajay EKS dena zyada productive hota hai.
 
+
+<br>
+
+To simple hai ECS ko hum is apne container ko deploy karne ke liye use karte hain.
