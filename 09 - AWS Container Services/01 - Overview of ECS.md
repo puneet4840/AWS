@@ -4,6 +4,10 @@ AWS ECS (Elastic Container Service) ek fully managed container orchestration ser
 
 AWS ECS (Amazon Elastic Container Service) ek fully managed container orchestration service hai jo aapko Docker containers ko cloud par easily deploy, manage, aur scale karne ki facility deti hai. Isse aapko apne servers par container runtime ya management software manually install aur maintain karne ki zaroorat nahi padti.
 
+AWS ki ECS service ki madad se hum docker containers ko bina kubernetes par run karne ke bajaye hum docker containers ko direct AWS ki ECS service par run kar sakte hain. Ye service AWS khud manage karta hai to humko nodes ko khud manage karne ki jarurat nahi hoti AWS khud ki sab kuch manage karta hai, hum sirf apna docker container ECS service par deploy karte hain. 
+
+Agar baat kare kubernetes ki to kubernetes mein humko jyada control milta hai apne containers ko manage karne ke liye. Lekin agar aap easily bina kisi pareshani ke container ko deploy karna chate hain to hum directly ECS use kar sakte hain.
+
 <br>
 
 **Container aur Orchestration ki Zaroorat Kyu Hai?**
