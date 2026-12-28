@@ -87,3 +87,25 @@ Control plane sirf decisions leta hai; aapke application containers Data Plane k
 
 - **Self-Managed Nodes**: Agar aapko EC2 instances par extreme level ka control chahiye (jaise custom Linux kernel settings ya specific security agents), toh aap khud EC2 instances banakar unhe EKS cluster se register kar sakte hain. Aap EC2 instance par manually Kubernetes kubelet aur container runtime install karte hain, aur unhe EKS cluster se register karte hain.
 
+
+<br>
+<br>
+
+### End-to-End Working Flow (EKS par App Kaise Chalta Hai?)
+
+- **Cluster Creation**: DevOps engineer AWS Console, eksctl CLI, ya Terraform se ek EKS Cluster banata hai (AWS Control Plane ready hota hai) aur saath mein ek Managed Node Group (jaise 2 t3.medium EC2 instances) jorta hai.
+- **Image Storage**: Developer apni Docker image build karke Amazon ECR mein push karta hai.
+- **Manifest Writing**: Engineer ek ```deployment.yaml``` file likhta hai jisme ECR image ka link aur ```replicas: 3``` define karta hai, aur ek ```service.yaml``` / ```ingress.yaml``` file banata hai.
+- **Deployment Command**: Laptop se ```kubectl apply -f deployment.yaml``` command chalaya jaata hai. Yeh request EKS Control Plane ke API Server par jaati hai.
+- **Scheduling & Execution**: API server is data ko etcd mein save karta hai. Scheduler dekhta hai ki 3 Pods banane hain, aur unhe Worker Nodes par assign karta hai. Worker nodes par chal raha kubelet agent ECR se image pull karke 3 containers start kar deta hai.
+- **Traffic Routing**: AWS Load Balancer Controller ek ALB create karta hai aur internet se aane wale users ke traffic ko un teeno Pods par distribute karna shuru kar deta hai.
+
+<br>
+<br>
+
+### Amazon EKS Pricing Model
+
+EKS ka billing structure do parts mein samjha ja sakta hai:
+- **Control Plane Cost**: Har ek EKS cluster chalane ke liye AWS $0.10 per hour charge karta hai (jo lagbhag $72 se $73 per month per cluster hota hai), chahe aap us cluster mein 1 Pod chalayein ya 1000 Pods. (Jabki ECS mein Control Plane bilkul FREE hota hai).
+- **Data Plane Cost**: Aapke Worker Nodes (EC2 instances, EBS volumes) ya AWS Fargate Pods jitna compute use karte hain, uska regular AWS charge alag se lagta hai.
+
