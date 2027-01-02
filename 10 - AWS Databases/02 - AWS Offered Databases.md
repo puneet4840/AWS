@@ -11,7 +11,9 @@ AWS ki philosophy hai "Purpose-Built Databases"—yani ek hi database mein har t
 <br>
 <br>
 
+<img src="https://drive.google.com/uc?export=view&id=1acVPYSMaKp3dSFNWPWqwxfbZ8G1v6WIH" width="800" height="430">
 
+<img src="https://drive.google.com/uc?export=view&id=1qr2AiodA64RggtgwW9RlelNtKZ86BI7r" width="800" height="430">
 
 <br>
 <br>
