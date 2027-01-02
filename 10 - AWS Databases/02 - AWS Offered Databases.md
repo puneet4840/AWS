@@ -11,6 +11,11 @@ AWS ki philosophy hai "Purpose-Built Databases"—yani ek hi database mein har t
 <br>
 <br>
 
+
+
+<br>
+<br>
+
 ### AWS Database Types aur Unki Actual Services
 
 AWS par har tarah ke workload aur data pattern ke liye ek specialized database service bani hai—jise AWS "Purpose-Built Databases" kehta hai. Ek hi database (jaise sirf MySQL) ko har kaam ke liye zabardasti use karne ke bajay, AWS aapko 8 alag-alag categories deta hai taaki aapki application ko best speed, scale, aur cost mil sake.
